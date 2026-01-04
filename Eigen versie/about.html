@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" style="height:100%;">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - Convertly</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body style="min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(120deg,#42a5f5 0%,#64b5f6 50%,#4fc3f7 100%);">
+    <nav class="topbar" style="display:flex;align-items:center;gap:0 0;">
+        <img src="logo.png" alt="Logo" class="logo nav-logo" style="width:80px;height:auto;" />
+        <div class="tab home-tab" onclick="window.open('index.html', '_self');">Home</div>
+        <div class="tab left-tab" onclick="window.open('converter.html', '_self');">Converter</div>
+        <div class="tab center-tab" onclick="window.open('video-download.html', '_self');">Video Download</div>
+        <div class="tab right-tab active" onclick="window.open('about.html', '_self');">About us</div>
+        <div class="tab help-tab" onclick="window.open('help.html', '_self');">Help</div>
+        <div style="flex:1 1 auto;"></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="settings picture.jpg" alt="Settings" id="settings-btn" style="width:32px;height:32px;cursor:pointer;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #eee;transition:filter 0.2s;" title="Settings" />
+          <img src="profile picture.jpg" alt="Profile" class="profile-pic" id="profile-pic-img" style="width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px #eee;cursor:pointer;" />
+        </div>
+<script>
+document.getElementById('profile-pic-img').addEventListener('click', function() {
+    window.open('profile.html', '_self');
+});
+document.getElementById('settings-btn').addEventListener('click', function() {
+    window.open('settings.html', '_self');
+});
+</script>
+    </nav>
+    <div class="container" style="flex:1 0 auto;margin-bottom:32px;background:none !important;box-shadow:none !important;">
+        <h1>About Us – Convertly</h1>
+        <div style="font-size:1.15rem;max-width:700px;margin:32px auto;text-align:left;line-height:1.7;background:none !important;box-shadow:none !important;">
+            <strong>Welcome to Convertly – your all-in-one online conversion and download hub.</strong>
+            <br><br>
+            We built Convertly with a simple mission: to make everyday digital tasks effortless. Whether you want to convert an HTML file into an image, download a video from the web, or handle any other quick online utility, Convertly is here to help.
+            <br><br>
+            <strong>Our goal is to provide:</strong>
+            <ul style="margin-left:1.2em;">
+                <li>Fast and simple tools – no complicated software, no learning curve.</li>
+                <li>A clutter-free experience – minimal ads, straightforward design, and zero distractions.</li>
+                <li>Versatile solutions – more than just one converter; Convertly is expanding into a toolkit of useful, time-saving features.</li>
+            </ul>
+            At Convertly, we believe that small tools can make a big difference in productivity. That’s why we’re continuously improving and adding new features based on what our users need most.
+            <br><br>
+            <strong>Why Choose Convertly?</strong><br>
+            <span style="display:inline-block;margin-top:8px;">
+                ✅ Free and easy to use<br>
+                ✅ Safe and secure – we respect your privacy<br>
+                ✅ Built to handle more than just one task
+            </span>
+            <br><br>
+            We’re not just a converter—we’re your digital helper, evolving to simplify your workflow every step of the way.
+            <br><br>
+            <strong>✉ Get in Touch</strong><br>
+            Got feedback or feature requests? We’d love to hear from you!<br>
+            📧 Contact us at: <a href="mailto:support@convertly.com" style="color:#2196f3;">support@convertly.com</a>
+        </div>
+    </div>
+<script>
+// --- Dark mode logic for all pages ---
+const mainContent = document.querySelector('.container');
+const nav = document.querySelector('nav.topbar');
+const footer = document.getElementById('main-footer');
+let dark = localStorage.getItem('convertly-dark-mode') === 'true';
+function applyMode() {
+  if (dark) {
+    if (mainContent) {
+      mainContent.style.background = '#181a1b';
+      mainContent.style.color = '#f5f5f5';
+      mainContent.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, a, div, ul, li, strong').forEach(el => {
+        el.style.color = '#f5f5f5';
+      });
+      mainContent.querySelectorAll('a').forEach(a => {
+        if (a.style.color) a.style.color = '#90caf9';
+      });
+    }
+    if (nav) {
+      nav.style.background = '#23272a';
+      nav.style.color = '#f5f5f5';
+    }
+    if (footer) {
+      footer.style.background = '#181a1b';
+      footer.style.color = '#f5f5f5';
+    }
+  } else {
+    if (mainContent) {
+      mainContent.style.background = '#fff';
+      mainContent.style.color = '#222';
+      mainContent.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, a, div, ul, li, strong').forEach(el => {
+        el.style.color = '';
+      });
+      mainContent.querySelectorAll('a').forEach(a => {
+        a.style.color = '';
+      });
+    }
+    if (nav) {
+      nav.style.background = '';
+      nav.style.color = '';
+    }
+    if (footer) {
+      footer.style.background = '#222';
+      footer.style.color = '#fff';
+    }
+  }
+}
+applyMode();
+</script>
+</body>
+<footer id="main-footer" style="width:100%;background:#222;color:#fff;text-align:center;padding:22px 0;font-size:1.08rem;box-shadow:0 -2px 16px #0002;margin-top:auto;position:relative;z-index:2;flex-shrink:0;">&copy; <span id="copyright-year"></span> Convertly. All rights reserved.</footer>
+<script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+
+</html>

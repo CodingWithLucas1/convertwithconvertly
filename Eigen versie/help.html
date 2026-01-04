@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help - Convertly</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <nav class="topbar" style="display:flex;align-items:center;gap:0 0;">
+        <img src="logo.png" alt="Logo" class="logo nav-logo" style="width:80px;height:auto;" />
+        <div class="tab home-tab" onclick="window.open('index.html', '_self');">Home</div>
+        <div class="tab left-tab" onclick="window.open('converter.html', '_self');">Converter</div>
+        <div class="tab center-tab" onclick="window.open('video-download.html', '_self');">Video Download</div>
+        <div class="tab right-tab" onclick="window.open('about.html', '_self');">About us</div>
+        <div class="tab help-tab active" style="background:#2196f3;color:#fff;" onclick="window.open('help.html', '_self');">Help</div>
+        <div style="flex:1 1 auto;"></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="settings picture.jpg" alt="Settings" id="settings-btn" style="width:32px;height:32px;cursor:pointer;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #eee;transition:filter 0.2s;" title="Settings" />
+          <img src="profile picture.jpg" alt="Profile" class="profile-pic" id="profile-pic-img" style="width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px #eee;cursor:pointer;" />
+        </div>
+        <script>
+        document.getElementById('profile-pic-img').addEventListener('click', function() {
+            window.open('profile.html', '_self');
+        });
+        document.getElementById('settings-btn').addEventListener('click', function() {
+            window.open('settings.html', '_self');
+        });
+        </script>
+    </nav>
+    <div class="container" style="min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <h1 style="font-size:2.2rem;font-weight:700;margin-top:48px;margin-bottom:32px;">Help & FAQ</h1>
+      <div style="max-width:700px;width:100%;font-size:1.15rem;line-height:1.7;text-align:left;background:#fff;padding:32px 28px 32px 28px;border-radius:16px;box-shadow:0 2px 16px #0001;">
+        <strong>Frequently Asked Questions (FAQ)</strong><br><br>
+        <b>1. What is Convertly?</b><br>
+        Convertly is a free online tool that lets you convert files (like HTML to images) and download videos from the internet quickly and securely.<br><br>
+        <b>2. Is Convertly free to use?</b><br>
+        Yes! Convertly is completely free. We may introduce optional premium features in the future, but the core tools will always remain free.<br><br>
+        <b>3. Do I need to create an account?</b><br>
+        No account is required. Just visit Convertly, upload or paste your link, and start converting instantly.<br><br>
+        <b>4. What file types are supported?</b><br>
+        Currently, Convertly supports:<br>
+        <ul style="margin-left:1.2em;">
+          <li>HTML to PNG/JPG</li>
+          <li>Video downloads from supported links</li>
+        </ul>
+        More tools (like PDF or audio conversion) will be added soon.<br><br>
+        <b>5. Is Convertly safe?</b><br>
+        Absolutely. Files are processed securely and are not stored permanently. Your privacy is our priority.<br><br>
+        <b>6. How fast are conversions?</b><br>
+        Conversions typically take just a few seconds, depending on your file size and internet speed.<br><br>
+        <b>7. Can I use Convertly on mobile?</b><br>
+        Yes! Convertly works on any device, including smartphones and tablets.<br><br>
+        <b>8. I’m having trouble converting a file. What should I do?</b><br>
+        If you run into issues, refresh the page and try again. For persistent problems, contact us at <a href="mailto:support@convertly.com" style="color:#2196f3;">support@convertly.com</a>.<br><br>
+        <b>9. Will you add more tools in the future?</b><br>
+        Yes! We plan to add more features like PDF conversion, audio tools, and more based on user feedback.
+      </div>
+    </div>
+    <footer id="main-footer" style="width:100vw;background:#222;color:#fff;text-align:center;padding:22px 0;font-size:1.08rem;box-shadow:0 -2px 16px #0002;z-index:2;position:relative;margin-top:40px;border-radius:0 0 28px 28px;">&copy; <span id="copyright-year"></span> Convertly. All rights reserved.</footer>
+    <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+    <script>
+    // --- Dark mode logic for help page ---
+    const mainContent = document.querySelector('.container');
+    const nav = document.querySelector('nav.topbar');
+    const footer = document.getElementById('main-footer');
+    let dark = localStorage.getItem('convertly-dark-mode') === 'true';
+    function applyMode() {
+      if (dark) {
+        if (mainContent) {
+          mainContent.style.background = '#181a1b';
+          mainContent.style.color = '#f5f5f5';
+          // Set the white FAQ box to dark
+          const box = mainContent.querySelector('div[style*="background:#fff"]');
+          if (box) {
+            box.style.background = '#23272a';
+            box.style.color = '#f5f5f5';
+          }
+        }
+        if (nav) {
+          nav.style.background = '#23272a';
+          nav.style.color = '#f5f5f5';
+        }
+        if (footer) {
+          footer.style.background = '#181a1b';
+          footer.style.color = '#f5f5f5';
+        }
+        // Make all text inside the main box white
+        mainContent.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, a, button, div, ul, li, strong, b').forEach(el => {
+          el.style.color = '#f5f5f5';
+        });
+        // Make links blue for contrast
+        mainContent.querySelectorAll('a').forEach(a => {
+          a.style.color = '#90caf9';
+        });
+      } else {
+        if (mainContent) {
+          mainContent.style.background = '#fff';
+          mainContent.style.color = '#222';
+          // Set the FAQ box to light
+          const box = mainContent.querySelector('div[style*="background:#fff"]');
+          if (box) {
+            box.style.background = '#fff';
+            box.style.color = '#222';
+          }
+        }
+        if (nav) {
+          nav.style.background = '';
+          nav.style.color = '';
+        }
+        if (footer) {
+          footer.style.background = '#222';
+          footer.style.color = '#fff';
+        }
+        mainContent.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, a, button, div, ul, li, strong, b').forEach(el => {
+          el.style.color = '';
+        });
+        mainContent.querySelectorAll('a').forEach(a => {
+          a.style.color = '';
+        });
+      }
+    }
+    applyMode();
+    </script>
+</body>
+</html>

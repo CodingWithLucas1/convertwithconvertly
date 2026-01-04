@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" style="height:100%;">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - Convertly</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body style="min-height:100vh;display:flex;flex-direction:column;background:#fff;">
+    <nav class="topbar" style="display:flex;align-items:center;gap:0 0;">
+        <img src="logo.png" alt="Logo" class="logo nav-logo" style="width:80px;height:auto;" />
+        <div class="tab home-tab active">Home</div>
+        <div class="tab left-tab" onclick="window.open('converter.html', '_self');">Converter</div>
+        <div class="tab center-tab" onclick="window.open('video-download.html', '_self');">Video Download</div>
+        <div class="tab right-tab" onclick="window.open('about.html', '_self');">About us</div>
+        <div class="tab help-tab" onclick="window.open('help.html', '_self');">Help</div>
+        <div style="flex:1 1 auto;"></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="settings picture.jpg" alt="Settings" id="settings-btn" style="width:32px;height:32px;cursor:pointer;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #eee;transition:filter 0.2s;" title="Settings" />
+          <img src="profile picture.jpg" alt="Profile" class="profile-pic" id="profile-pic-img" style="width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px #eee;cursor:pointer;" />
+        </div>
+<script>
+document.getElementById('profile-pic-img').addEventListener('click', function() {
+    window.open('profile.html', '_self'); // Always open in same tab
+});
+document.getElementById('settings-btn').addEventListener('click', function() {
+    window.open('settings.html', '_self'); // Always open in same tab
+});
+</script>
+    </nav>
+    <div style="min-height:100vh;width:100vw;max-width:1100px;margin:40px auto 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden;flex:1 0 auto;margin-bottom:32px;">
+      <!-- Hero Section -->
+      <section style="width:100%;padding:56px 0 32px 0;display:flex;flex-direction:column;align-items:center;">
+        <img src="logo.png" alt="Convertly Logo" style="width:160px;height:auto;display:block;margin-bottom:32px;" />
+        <h1 style="font-size:2.6rem;font-weight:800;margin-bottom:16px;text-align:center;letter-spacing:-1px;">Convert Anything. Instantly.</h1>
+        <div style="font-size:1.35rem;color:#444;text-align:center;max-width:600px;margin-bottom:32px;">From HTML to images, video downloads, and more — Convertly is your all-in-one online converter.</div>
+        <a href="converter.html" style="display:inline-block;background:#2196f3;color:#fff;font-size:1.18rem;font-weight:600;padding:16px 38px;border-radius:10px;text-decoration:none;box-shadow:0 2px 12px #2196f322;transition:background 0.2s;">Start Converting Now &rarr;</a>
+      </section>
+      <!-- How It Works -->
+      <section style="width:100%;max-width:700px;margin:48px auto 0 auto;padding:0 16px;">
+        <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:18px;text-align:center;">How It Works (3 Simple Steps):</h2>
+        <div style="display:flex;justify-content:center;width:100%;">
+          <ol style="font-size:1.13rem;line-height:2.1;margin-left:1.2em;text-align:left;max-width:500px;width:100%;">
+            <li><span style="font-size:1.3em;">1️⃣</span> Upload or Paste a Link – Drag & drop your file or paste a URL.</li>
+            <li><span style="font-size:1.3em;">2️⃣</span> We Convert Instantly – Fast, secure, and automatic conversion.</li>
+            <li><span style="font-size:1.3em;">3️⃣</span> Download & Done – Get your result in seconds.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Section Title: Our services -->
+      <div class="section-title" style="text-align:center;">Our services</div>
+      <!-- Image Converter Box -->
+      <div style="display:flex;flex-direction:row;gap:32px;justify-content:center;max-width:1440px;margin:40px auto 0 auto;padding:0 16px;">
+        <!-- Image Converter Box -->
+        <div onclick="window.open('converter.html', '_self');" style="cursor:pointer;flex:1;min-width:320px;max-width:600px;">
+          <div class="image-converter-box">
+            <div style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:72px;height:72px;background:#2196f3;border-radius:50%;">
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M8 12h8M12 8v8" stroke="#2196f3" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:1.35rem;font-weight:700;margin-bottom:8px;text-align:center;">Convert Local HTML File to Image</div>
+              <div style="font-size:1.08rem;color:#444;margin-bottom:18px;text-align:center;">Upload an HTML file and instantly convert it to a PNG or JPG image. Fast, free, and secure.</div>
+              <div style="border:2px dashed #bdbdbd;border-radius:10px;padding:18px 0;text-align:center;color:#888;font-size:1.08rem;margin-bottom:18px;max-width:420px;">Click to upload and convert your HTML file</div>
+              <a href="converter.html" style="display:inline-block;background:#2196f3;color:#fff;font-size:1.08rem;font-weight:600;padding:10px 28px;border-radius:8px;text-decoration:none;box-shadow:0 2px 8px #2196f322;">Try FREE HTML to Image Converter</a>
+            </div>
+          </div>
+        </div>
+        <!-- Video Downloader Box -->
+        <div onclick="window.open('video-download.html', '_self');" style="cursor:pointer;flex:1;min-width:320px;max-width:600px;">
+          <div class="video-downloader-box">
+            <div style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:72px;height:72px;background:#2196f3;border-radius:50%;">
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 8v5.5M12 16a1 1 0 100-2 1 1 0 000 2z" stroke="#2196f3" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:1.35rem;font-weight:700;margin-bottom:8px;text-align:center;">Download Videos from the Web</div>
+              <div style="font-size:1.08rem;color:#444;margin-bottom:18px;text-align:center;">Paste a video link or choose a platform to download your favorite videos instantly and for free.</div>
+              <div style="border:2px dashed #bdbdbd;border-radius:10px;padding:18px 0;text-align:center;color:#888;font-size:1.08rem;margin-bottom:18px;max-width:420px;">Click to paste a video link or start downloading</div>
+              <a href="video-download.html" style="display:inline-block;background:#2196f3;color:#fff;font-size:1.08rem;font-weight:600;padding:10px 28px;border-radius:8px;text-decoration:none;box-shadow:0 2px 8px #2196f322;">Try FREE Video Downloader</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Why Choose Convertly -->
+      <section style="width:100%;max-width:700px;margin:48px auto 0 auto;padding:0 16px;">
+        <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:18px;text-align:center;">Why Choose Convertly?</h2>
+        <div style="display:flex;justify-content:center;width:100%;">
+          <ul style="font-size:1.13rem;line-height:2.1;list-style:none;padding:0;text-align:left;max-width:500px;width:100%;">
+            <li style="margin-bottom:8px;"><span style="font-size:1.3em;vertical-align:-2px;">✅</span> Free & Easy to Use – No sign-up required.</li>
+            <li style="margin-bottom:8px;"><span style="font-size:1.3em;vertical-align:-2px;">✅</span> Multiple Tools in One Place – HTML-to-image, video downloads, and more.</li>
+            <li><span style="font-size:1.3em;vertical-align:-2px;">✅</span> Fast & Secure – Privacy-focused and built to save you time.</li>
+          </ul>
+        </div>
+      </section>
+      <!-- What Can You Do -->
+      <section style="width:100%;max-width:700px;margin:48px auto 0 auto;padding:0 16px;">
+        <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:18px;text-align:center;">What Can You Do with Convertly?</h2>
+        <div style="display:flex;justify-content:center;width:100%;">
+          <ul style="font-size:1.13rem;line-height:2.1;list-style:disc;margin-left:1.2em;text-align:left;max-width:500px;width:100%;">
+            <li>Convert HTML files into images (PNG/JPG)</li>
+            <li>Download videos from your favorite platforms</li>
+            <li><em>(Coming soon)</em> Convert PDFs, audio files, and more</li>
+          </ul>
+        </div>
+      </section>
+      <!-- Join Thousands -->
+      <section style="width:100%;max-width:700px;margin:48px auto 0 auto;padding:0 16px;">
+        <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:18px;text-align:center;">Join Thousands Simplifying Their Workflow</h2>
+        <div style="font-size:1.13rem;line-height:2.1;text-align:center;">Convertly is built to make everyday digital tasks quick and stress-free. No complicated software. No confusion. Just simple, effective tools.</div>
+      </section>
+      <!-- CTA Bottom -->
+      <section style="width:100%;max-width:700px;margin:56px auto 48px auto;padding:0 16px;text-align:center;">
+        <div style="font-size:1.35rem;font-weight:600;margin-bottom:18px;text-align:center;">Ready to simplify your conversions?</div>
+        <a href="index.html" style="display:inline-block;background:#2196f3;color:#fff;font-size:1.18rem;font-weight:600;padding:16px 38px;border-radius:10px;text-decoration:none;box-shadow:0 2px 12px #2196f322;transition:background 0.2s;">&nbsp;Start Using Convertly for Free&nbsp;</a>
+      </section>
+
+    </div>
+    <footer id="main-footer" style="width:100vw;background:#222;color:#fff;text-align:center;padding:22px 0;font-size:1.08rem;box-shadow:0 -2px 16px #0002;margin-top:auto;position:relative;z-index:2;flex-shrink:0;">&copy; <span id="copyright-year"></span> Convertly. All rights reserved.</footer>
+    <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+
+<script>
+// --- Improved dark mode logic for home page ---
+const mainContent = document.querySelector('body > div[style*="min-height"]');
+const nav = document.querySelector('nav.topbar');
+const footer = document.getElementById('main-footer');
+let dark = localStorage.getItem('convertly-dark-mode') === 'true';
+function applyMode() {
+  if (dark) {
+    if (mainContent) {
+      mainContent.style.background = '#181a1b';
+      mainContent.style.color = '#f5f5f5';
+      // All direct child sections and divs with background:#fff should also be dark
+      mainContent.querySelectorAll('section, div, .image-converter-box, .video-downloader-box').forEach(el => {
+        if (el.style.background === 'rgb(255, 255, 255)' || el.style.background === '#fff' || el.style.background === '') {
+          el.style.background = '#181a1b';
+        }
+        el.style.color = '#f5f5f5';
+      });
+      // Make all text inside the main box white
+      mainContent.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, a, button, div').forEach(el => {
+        el.style.color = '#f5f5f5';
+      });
+      // Make buttons blue for contrast
+      mainContent.querySelectorAll('button, a[style*="background:#2196f3"]').forEach(btn => {
+        btn.style.background = '#2196f3';
+        btn.style.color = '#fff';
+      });
+      // Dashed boxes
+      mainContent.querySelectorAll('div[style*="dashed"], div[style*="border:2px dashed"], div[style*="border: 2px dashed"]').forEach(box => {
+        box.style.background = '#23272a';
+        box.style.color = '#f5f5f5';
+        box.style.borderColor = '#444';
+      });
+    }
+    if (nav) {
+      nav.style.background = '#23272a';
+      nav.style.color = '#f5f5f5';
+    }
+    if (footer) {
+      footer.style.background = '#181a1b';
+      footer.style.color = '#f5f5f5';
+    }
+  } else {
+    if (mainContent) {
+      mainContent.style.background = '#fff';
+      mainContent.style.color = '#222';
+      mainContent.querySelectorAll('section, div, .image-converter-box, .video-downloader-box').forEach(el => {
+        el.style.background = '';
+        el.style.color = '';
+      });
+      mainContent.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, a, button, div').forEach(el => {
+        el.style.color = '';
+      });
+      mainContent.querySelectorAll('button, a[style*="background:#2196f3"]').forEach(btn => {
+        btn.style.background = '';
+        btn.style.color = '';
+      });
+      mainContent.querySelectorAll('div[style*="dashed"], div[style*="border:2px dashed"], div[style*="border: 2px dashed"]').forEach(box => {
+        box.style.background = '';
+        box.style.color = '';
+        box.style.borderColor = '';
+      });
+    }
+    if (nav) {
+      nav.style.background = '';
+      nav.style.color = '';
+    }
+    if (footer) {
+      footer.style.background = '#222';
+      footer.style.color = '#fff';
+    }
+  }
+}
+applyMode();
+</script>
+</body>
+
+</html>

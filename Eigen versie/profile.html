@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - Convertly</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <nav class="topbar" style="display:flex;align-items:center;gap:0 0;">
+        <img src="logo.png" alt="Logo" class="logo nav-logo" style="width:80px;height:auto;" />
+        <div class="tab home-tab" onclick="window.open('index.html', '_self');">Home</div>
+        <div class="tab left-tab" onclick="window.open('converter.html', '_self');">Converter</div>
+        <div class="tab center-tab" onclick="window.open('video-download.html', '_self');">Video Download</div>
+        <div class="tab right-tab" onclick="window.open('about.html', '_self');">About us</div>
+        <div class="tab help-tab" onclick="window.open('help.html', '_self');">Help</div>
+        <div style="flex:1 1 auto;"></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="settings picture.jpg" alt="Settings" id="settings-btn" style="width:32px;height:32px;cursor:pointer;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #eee;transition:filter 0.2s;" title="Settings" />
+          <img src="profile picture.jpg" alt="Profile" class="profile-pic" id="profile-pic-img" style="width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px #eee;cursor:pointer;" />
+        </div>
+<script>
+document.getElementById('profile-pic-img').addEventListener('click', function() {
+    window.open('profile.html', '_self');
+});
+document.getElementById('settings-btn').addEventListener('click', function() {
+    window.open('settings.html', '_self');
+});
+</script>
+    </nav>
+    <div style="background:#fff;min-height:calc(100vh - 80px);width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <h1 style="font-size:2.2rem;font-weight:700;margin-top:60px;">Profile Page</h1>
+      <p style="font-size:1.35rem;color:#2196f3;font-weight:600;margin-top:18px;">Coming soon</p>
+    </div>
+<footer id="main-footer" style="width:100vw;background:#222;color:#fff;text-align:center;padding:22px 0;font-size:1.08rem;box-shadow:0 -2px 16px #0002;z-index:2;position:relative;margin-top:0;border-radius:0;">&copy; <span id="copyright-year"></span> Convertly. All rights reserved.</footer>
+<script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+</body>
+<script>
+// --- Dark mode logic for all pages ---
+const mainContent = document.querySelector('body > div[style^="background:#fff"]');
+const nav = document.querySelector('nav.topbar');
+const footer = document.getElementById('main-footer');
+let dark = localStorage.getItem('convertly-dark-mode') === 'true';
+function applyMode() {
+  if (dark) {
+    if (mainContent) {
+      mainContent.style.background = '#181a1b';
+      mainContent.style.color = '#f5f5f5';
+    }
+    if (nav) {
+      nav.style.background = '#23272a';
+      nav.style.color = '#f5f5f5';
+    }
+    if (footer) {
+      footer.style.background = '#181a1b';
+      footer.style.color = '#f5f5f5';
+    }
+    document.querySelectorAll('h1,h2,.section-title,ol,ul,div,li').forEach(el => {
+      if (el.style && el.style.color) el.style.color = '#f5f5f5';
+    });
+  } else {
+    if (mainContent) {
+      mainContent.style.background = '#fff';
+      mainContent.style.color = '#222';
+    }
+    if (nav) {
+      nav.style.background = '';
+      nav.style.color = '';
+    }
+    if (footer) {
+      footer.style.background = '#222';
+      footer.style.color = '#fff';
+    }
+    document.querySelectorAll('h1,h2,.section-title,ol,ul,div,li').forEach(el => {
+      if (el.style && el.style.color) el.style.color = '';
+    });
+  }
+}
+applyMode();
+</script>
+</body>
+</html>

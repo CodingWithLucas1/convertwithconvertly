@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" style="height:100%;">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Converter - Convertly</title>
+        <link rel="icon" type="image/png" href="logo.png">
+        <link rel="stylesheet"href="style.css" />
+        <link rel="icon" type="image/png" href="logo.png" />
+    </head>
+    <body style="min-height:100vh;display:flex;flex-direction:column;">
+        <nav class="topbar" style="display:flex;align-items:center;gap:0 0;">
+            <img src="logo.png" alt="Logo" class="logo nav-logo" style="width:80px;height:auto;" />
+            <div class="tab home-tab" onclick="window.open('index.html', '_self');">Home</div>
+            <div class="tab left-tab active">Converter</div>
+            <div class="tab center-tab" onclick="window.open('video-download.html', '_self');">Video Download</div>
+            <div class="tab right-tab" onclick="window.open('about.html', '_self');">About us</div>
+            <div class="tab help-tab" onclick="window.open('help.html', '_self');">Help</div>
+            <div style="flex:1 1 auto;"></div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="settings picture.jpg" alt="Settings" id="settings-btn" style="width:32px;height:32px;cursor:pointer;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #eee;transition:filter 0.2s;" title="Settings" />
+              <img src="profile picture.jpg" alt="Profile" class="profile-pic" id="profile-pic-img" style="width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px #eee;cursor:pointer;" />
+            </div>
+<script>
+document.getElementById('profile-pic-img').addEventListener('click', function() {
+    window.open('profile.html', '_self');
+});
+document.getElementById('settings-btn').addEventListener('click', function() {
+    window.open('settings.html', '_self');
+});
+</script>
+        </nav>
+        <div class="container" style="flex:1 0 auto;margin-bottom:32px;">
+            <h1>HTML to PNG Converter</h1>
+            <div class="upload-box" id="upload-box">
+                <p>Drag and drop your file here</p>
+                <label for="fileInput" class="custom-file-upload">Choose File</label>
+                <input type="file" id="fileInput" multiple />
+
+            </div>
+            <button id="newConversion">Start New Conversion</button>
+            <div id="preview"></div>
+            <div id="downloadlist" class="downloadlist"></div>
+          </div>
+          <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+          <script src="style.js"></script>
+
+
+
+<script>
+// --- Dark mode logic for all pages ---
+const mainContent = document.querySelector('.container');
+const nav = document.querySelector('nav.topbar');
+const footer = document.getElementById('main-footer');
+let dark = localStorage.getItem('convertly-dark-mode') === 'true';
+function applyMode() {
+  if (dark) {
+    if (mainContent) {
+      mainContent.style.background = '#181a1b';
+      mainContent.style.color = '#f5f5f5';
+    }
+    // Ensure the whole page background is dark
+    document.body.style.background = '#0f1112';
+    // Drag-and-drop box dark mode
+    const uploadBox = document.getElementById('upload-box');
+    if (uploadBox) {
+      uploadBox.style.background = '#23272a';
+      uploadBox.style.color = '#f5f5f5';
+      uploadBox.style.borderColor = '#444';
+      // Make label and p white
+      uploadBox.querySelectorAll('label, p').forEach(el => {
+        el.style.color = '#f5f5f5';
+      });
+    }
+    if (nav) {
+      nav.style.background = '#23272a';
+      nav.style.color = '#f5f5f5';
+    }
+    if (footer) {
+      footer.style.background = '#181a1b';
+      footer.style.color = '#f5f5f5';
+    }
+    document.querySelectorAll('h1,h2,.section-title,ol,ul,div,li').forEach(el => {
+      if (el.style && el.style.color) el.style.color = '#f5f5f5';
+    });
+  } else {
+    if (mainContent) {
+      mainContent.style.background = '#fff';
+      mainContent.style.color = '#222';
+    }
+    // Reset page background to default (let `style.css` handle it)
+    document.body.style.background = '';
+    // Drag-and-drop box light mode
+    const uploadBox = document.getElementById('upload-box');
+    if (uploadBox) {
+      uploadBox.style.background = '';
+      uploadBox.style.color = '';
+      uploadBox.style.borderColor = '';
+      uploadBox.querySelectorAll('label, p').forEach(el => {
+        el.style.color = '';
+      });
+    }
+    if (nav) {
+      nav.style.background = '';
+      nav.style.color = '';
+    }
+    if (footer) {
+      footer.style.background = '#222';
+      footer.style.color = '#fff';
+    }
+    document.querySelectorAll('h1,h2,.section-title,ol,ul,div,li').forEach(el => {
+      if (el.style && el.style.color) el.style.color = '';
+    });
+  }
+}
+applyMode();
+</script>
+    </body>
+
+    </head>
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer id="main-footer" style="width:100%;background:#222;color:#fff;text-align:center;padding:22px 0;font-size:1.08rem;box-shadow:0 -2px 16px #0002;margin-top:auto;border-radius:0 0 28px 28px;position:relative;z-index:2;">&copy; <span id="copyright-year"></span> Convertly. All rights reserved.</footer>
+<script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+    </script>
+</html>

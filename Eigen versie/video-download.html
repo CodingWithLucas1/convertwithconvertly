@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Download - Convertly</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body style="min-height:100vh;display:flex;flex-direction:column;">
+    <nav class="topbar" style="display:flex;align-items:center;gap:0 0;">
+        <img src="logo.png" alt="Logo" class="logo nav-logo" style="width:80px;height:auto;" />
+        <div class="tab home-tab" onclick="window.open('index.html', '_self');">Home</div>
+        <div class="tab left-tab" onclick="window.open('converter.html', '_self');">Converter</div>
+        <div class="tab center-tab active">Video Download</div>
+        <div class="tab right-tab" onclick="window.open('about.html', '_self');">About us</div>
+        <div class="tab help-tab" onclick="window.open('help.html', '_self');">Help</div>
+        <div style="flex:1 1 auto;"></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="settings picture.jpg" alt="Settings" id="settings-btn" style="width:32px;height:32px;cursor:pointer;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #eee;transition:filter 0.2s;" title="Settings" />
+          <img src="profile picture.jpg" alt="Profile" class="profile-pic" id="profile-pic-img" style="width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px #eee;cursor:pointer;" />
+        </div>
+<script>
+document.getElementById('profile-pic-img').addEventListener('click', function() {
+    window.open('profile.html', '_self');
+});
+document.getElementById('settings-btn').addEventListener('click', function() {
+    window.open('settings.html', '_self');
+});
+</script>
+    </nav>
+    <div class="container" style="flex:1 0 auto;">
+      <div style="display:flex;justify-content:center;width:100%;margin-top:40px;">
+        <div style="background:#fff;max-width:600px;width:100%;padding:38px 32px 38px 32px;border-radius:20px;box-shadow:0 2px 16px #0001;display:flex;flex-direction:column;align-items:center;">
+          <h1 style="font-size:2rem;font-weight:700;margin-bottom:18px;">Video Download</h1>
+          <form id="videoForm" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:20px;">
+              <input type="url" id="videoUrl" name="videoUrl" placeholder="Paste YouTube or TikTok video link here..." required style="width:100%;max-width:500px;padding:14px 18px;font-size:1.1rem;border:1.5px solid #bdbdbd;border-radius:8px;outline:none;transition:border 0.2s;" />
+              <button type="submit" id="getVideoBtn" style="background:#2196f3;color:#fff;font-weight:bold;font-size:1.1rem;padding:12px 32px;border-radius:8px;border:none;cursor:pointer;">Get Video Link</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div id="videoDownloadList" class="downloadlist"></div>
+    <script>
+    function getYouTubeId(url) {
+        const regExp = /(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([\w-]{11})/;
+        const match = url.match(regExp);
+        return match ? match[1] : null;
+    }
+    function getTikTokId(url) {
+        const regExp = /tiktok\.com\/@[\w.-]+\/video\/(\d+)/;
+        const match = url.match(regExp);
+        return match ? match[1] : null;
+    }
+    document.getElementById('videoForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const url = document.getElementById('videoUrl').value.trim();
+        if (!url) return;
+        // YouTube
+        if (/^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\//.test(url)) {
+            const videoId = getYouTubeId(url);
+            if (!videoId) return;
+            try {
+                const oembed = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`).then(r => r.json());
+                const thumb = oembed.thumbnail_url;
+                const title = oembed.title;
+                const author = oembed.author_name;
+                // Fetch video duration from YouTube Data API v3
+                const apiKey = 'YOUR_YOUTUBE_API_KEY_HERE'; // <-- Insert your API key here
+                let durationText = 'Unknown (API required)';
+                try {
+                  const apiResp = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${videoId}&key=${apiKey}`);
+                  const apiData = await apiResp.json();
+                  if (apiData.items && apiData.items[0] && apiData.items[0].contentDetails && apiData.items[0].contentDetails.duration) {
+                    const isoDuration = apiData.items[0].contentDetails.duration;
+                    // Parse ISO 8601 duration
+                    function parseISODuration(iso) {
+                      const match = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+                      const hours = parseInt(match[1] || '0', 10);
+                      const minutes = parseInt(match[2] || '0', 10);
+                      const seconds = parseInt(match[3] || '0', 10);
+                      return (
+                        (hours > 0 ? hours + ':' : '') +
+                        (hours > 0 ? String(minutes).padStart(2, '0') : minutes) + ':' +
+                        String(seconds).padStart(2, '0')
+                      );
+                    }
+                    durationText = parseISODuration(isoDuration);
+                  }
+                } catch {}
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+                previewItem.innerHTML = `
+                  <div style='display:flex;align-items:center;gap:24px;'>
+                    <img src='${thumb}' alt='Thumbnail' style='width:110px;max-width:110px;border-radius:8px;box-shadow:0 2px 8px #0001;'>
+                    <div style='text-align:left;'>
+                      <div style='font-size:1.2rem;font-weight:bold;'>${title}</div>
+                      <div style='color:#666;font-size:1.05rem;margin-bottom:4px;'>by ${author}</div>
+                      <a href='https://www.youtube.com/watch?v=${videoId}' target='_blank' style='color:#2196f3;'>Watch on YouTube</a>
+                    </div>
+                  </div>
+                  <iframe width='400' height='225' src='https://www.youtube.com/embed/${videoId}' frameborder='0' allowfullscreen style='margin-top:18px;border-radius:8px;'></iframe>
+                  <div class='button-row' style='margin-top:22px;'>
+                    <button class='download-btn'>Download</button>
+                    <button class='delete-btn' style='background:#dc3545;color:#fff;'>Delete</button>
+                  </div>
+                `;
+                // Add button functionality
+                const downloadBtn = previewItem.querySelector('.download-btn');
+                downloadBtn.onclick = async () => {
+                  // Open a third-party YouTube downloader with the video URL pre-filled
+                  // This does not download directly, but brings the user to a download page
+                  window.open(`https://www.y2mate.com/youtube/${videoId}`, '_blank');
+                };
+                const deleteBtn = previewItem.querySelector('.delete-btn');
+                deleteBtn.onclick = () => previewItem.remove();
+                const downloadList = document.getElementById('videoDownloadList');
+                downloadList.insertBefore(previewItem, downloadList.firstChild);
+            } catch {
+                alert('Could not fetch YouTube video info.');
+            }
+            return;
+        }
+        // TikTok
+        if (/^(https?:\/\/)?(www\.)?tiktok\.com\//.test(url)) {
+            const previewItem = document.createElement('div');
+            previewItem.className = 'preview-item';
+            previewItem.innerHTML = `
+              <div style='display:flex;align-items:center;gap:24px;'>
+                <img src='https://www.svgrepo.com/show/331760/tiktok.svg' alt='TikTok' style='width:80px;height:80px;border-radius:8px;background:#fff;box-shadow:0 2px 8px #0001;'>
+                <div style='text-align:left;'>
+                  <div style='font-size:1.2rem;font-weight:bold;'>TikTok Video</div>
+                  <div style='color:#888;'>Video Length: Unknown</div>
+                  <a href='${url}' target='_blank' style='color:#2196f3;'>Watch on TikTok</a>
+                </div>
+              </div>
+              <blockquote class='tiktok-embed' cite='${url}' data-video-id='' style='margin-top:18px;'>
+                <a href='${url}'>Watch on TikTok</a>
+              </blockquote>
+            `;
+            const downloadList = document.getElementById('videoDownloadList');
+            downloadList.insertBefore(previewItem, downloadList.firstChild);
+            // Dynamically add TikTok embed script if not already present
+            if (!document.getElementById('tiktok-embed-script')) {
+                const script = document.createElement('script');
+                script.id = 'tiktok-embed-script';
+                script.src = 'https://www.tiktok.com/embed.js';
+                script.async = true;
+                document.body.appendChild(script);
+            } else {
+                // If script already present, reload it to re-parse new embeds
+                if (window.tiktokEmbedLoaded) {
+                    window.tiktokEmbedLoaded();
+                }
+            }
+            return;
+        }
+        alert('Please enter a valid YouTube or TikTok link.');
+    });
+    </script>
+
+<script>
+// --- Dark mode logic for all pages ---
+const mainContent = document.querySelector('.container');
+const nav = document.querySelector('nav.topbar');
+const footer = document.getElementById('main-footer');
+let dark = localStorage.getItem('convertly-dark-mode') === 'true';
+function applyMode() {
+  if (dark) {
+    if (mainContent) {
+      mainContent.style.background = '#181a1b';
+      mainContent.style.color = '#f5f5f5';
+      // Set the white box to dark
+      const box = mainContent.querySelector('div[style*="background:#fff"]');
+      if (box) {
+        box.style.background = '#23272a';
+        box.style.color = '#f5f5f5';
+      }
+    }
+    // Text input box dark mode
+    const videoUrl = document.getElementById('videoUrl');
+    if (videoUrl) {
+      videoUrl.style.background = '#23272a';
+      videoUrl.style.color = '#f5f5f5';
+      videoUrl.style.borderColor = '#444';
+      videoUrl.style.caretColor = '#fff';
+      videoUrl.style.boxShadow = '0 2px 8px #0002';
+      // Set placeholder text color to white
+      videoUrl.style.setProperty('color-scheme', 'dark');
+      videoUrl.setAttribute('data-darkmode', '1');
+      const style = document.createElement('style');
+      style.innerHTML = '#videoUrl[data-darkmode="1"]::placeholder { color: #f5f5f5 !important; opacity: 1; }';
+      document.head.appendChild(style);
+    }
+    if (nav) {
+      nav.style.background = '#23272a';
+      nav.style.color = '#f5f5f5';
+    }
+    if (footer) {
+      footer.style.background = '#181a1b';
+      footer.style.color = '#f5f5f5';
+    }
+    document.querySelectorAll('h1,h2,.section-title,ol,ul,div,li').forEach(el => {
+      if (el.style && el.style.color) el.style.color = '#f5f5f5';
+    });
+  } else {
+    if (mainContent) {
+      mainContent.style.background = '#fff';
+      mainContent.style.color = '#222';
+      // Set the white box to light
+      const box = mainContent.querySelector('div[style*="background:#fff"]');
+      if (box) {
+        box.style.background = '#fff';
+        box.style.color = '#222';
+      }
+    }
+    // Text input box light mode
+    const videoUrl = document.getElementById('videoUrl');
+    if (videoUrl) {
+      videoUrl.style.background = '';
+      videoUrl.style.color = '';
+      videoUrl.style.borderColor = '';
+      videoUrl.style.caretColor = '';
+      videoUrl.style.boxShadow = '';
+      videoUrl.removeAttribute('data-darkmode');
+      // Remove any previously added placeholder style
+      document.querySelectorAll('style').forEach(s => {
+        if (s.innerHTML.includes('#videoUrl[data-darkmode="1"]::placeholder')) s.remove();
+      });
+    }
+    if (nav) {
+      nav.style.background = '';
+      nav.style.color = '';
+    }
+    if (footer) {
+      footer.style.background = '#222';
+      footer.style.color = '#fff';
+    }
+    document.querySelectorAll('h1,h2,.section-title,ol,ul,div,li').forEach(el => {
+      if (el.style && el.style.color) el.style.color = '';
+    });
+  }
+}
+applyMode();
+</script>
+
+<footer id="main-footer" style="width:100vw;background:#222;color:#fff;text-align:center;padding:22px 0;font-size:1.08rem;box-shadow:0 -2px 16px #0002;z-index:2;position:relative;margin-top:40px;border-radius:0 0 28px 28px;flex-shrink:0;">&copy; <span id="copyright-year"></span> Convertly. All rights reserved.</footer>
+<script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+</html>
